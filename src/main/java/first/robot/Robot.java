@@ -31,6 +31,7 @@ public class Robot extends LoggedRobot {
     Logger.recordMetadata("2027-Mock-Kickoff", "MyProject"); // Set a metadata value
     Logger.addDataReceiver(new NT4Publisher());
     Logger.start();
+    
     robotContainer = new RobotContainer();
   }
 

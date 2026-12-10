@@ -18,13 +18,10 @@ import first.robot.Constants.OperatorConstants;
  */
 public class RobotContainer {
   private final CommandGamepad driverController =
-      new CommandGamepad(OperatorConstants.DRIVER_CONTROLLER_PORT);
-  // private final IntakeSubsystem intake;
+    new CommandGamepad(OperatorConstants.DRIVER_CONTROLLER_PORT);
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
-    // intake = new IntakeSubsystem(new FlywheelIOSim());
-
     // Configure the trigger bindings
     configureBindings();
   }
@@ -36,10 +33,7 @@ public class RobotContainer {
    * subclasses for {@link CommandGamepad Gamepad} gamepads or {@link
    * org.wpilib.command2.button.CommandJoystick Flight joysticks}.
    */
-  private void configureBindings() {
-    // driverController.rightBumper().onTrue(intake.start());
-    // driverController.leftBumper().onTrue(intake.stop());
-  }
+  private void configureBindings() { }
 
   
 
