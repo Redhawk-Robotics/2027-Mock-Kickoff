@@ -1,0 +1,17 @@
+{
+  "NetworkTables": {
+    "Persistent Values": {"open": false},
+    "Retained Values": {"open": false},
+    "Transitory Values": {"open": false}
+  },
+  "NetworkTables Info": {
+    "Clients": {"open": true},
+    "Connections": {"open": true},
+    "Server": {
+      "Publishers": {"open": true},
+      "Subscribers": {"open": true},
+      "open": true
+    }
+  },
+  "NetworkTables Settings": {"mode": "Client"}
+}
