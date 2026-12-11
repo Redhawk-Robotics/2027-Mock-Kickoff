@@ -15,6 +15,7 @@ public interface FlyWheelIO {
 
     public void setVoltage(double volts);
     public void setRPM(double rotationsPerMinute);
+    
     public void updateInputs(FlyWheelIOInputsAutoLogged inputs);
 
     default public void configurePID(double kP, double kI, double kD) {};
