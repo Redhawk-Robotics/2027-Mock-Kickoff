@@ -9,6 +9,9 @@ import org.wpilib.command2.button.CommandGamepad;
 import org.wpilib.command2.button.Trigger;
 
 import first.robot.Constants.OperatorConstants;
+import first.robot.subsystems.IntakeSubsystem;
+import first.robot.subsystems.io.FlyWheel.FlyWheelIO;
+import first.robot.subsystems.io.FlyWheel.FlywheelIOSim;
 
 /**
  * This class is where the bulk of the robot should be declared. Since Command-based is a
@@ -19,9 +22,11 @@ import first.robot.Constants.OperatorConstants;
 public class RobotContainer {
   private final CommandGamepad driverController =
     new CommandGamepad(OperatorConstants.DRIVER_CONTROLLER_PORT);
+  private final IntakeSubsystem intake;
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
+    intake = new IntakeSubsystem(new FlywheelIOSim());
     // Configure the trigger bindings
     configureBindings();
   }
@@ -33,9 +38,9 @@ public class RobotContainer {
    * subclasses for {@link CommandGamepad Gamepad} gamepads or {@link
    * org.wpilib.command2.button.CommandJoystick Flight joysticks}.
    */
-  private void configureBindings() { }
-
-  
+  private void configureBindings() {
+    driverController.rightBumper().onTrue(intake.startIntake()).onFalse(intake.stopIntake());
+  }
 
   /**
    * Use this to pass the autonomous command to the main {@link Robot} class.

@@ -10,13 +10,12 @@ public class FlywheelIOSim implements FlyWheelIO {
     private static final DCMotor gearbox = DCMotor.getKrakenX60(1);
     private static final double momentOfInteria = 0.0038;
     private static final double gearRatio = 1;
-
-    private final PIDController controller = new PIDController(.15, .05, 0);
-
     private final FlywheelSim motor;
+
+    private final PIDController controller = new PIDController(.1, .0, 0);
+
     private boolean closedLoopControl = false;
     private double targetVoltage = 0;
-    private double targetRPM = 0;
 
     public FlywheelIOSim(DCMotor gearbox, double momentOfInteria, double gearRatio) {
         motor = new FlywheelSim(Models.flywheelFromPhysicalConstants(gearbox, momentOfInteria, gearRatio), gearbox);
@@ -40,7 +39,6 @@ public class FlywheelIOSim implements FlyWheelIO {
 
         motor.update(0.02);
 
-
         inputs.velocityRPM = (motor.getAngularVelocity() / (2 * Math.PI)) * 60; // convert rad / s -> rotations / per minute
         inputs.appliedVoltage = motor.getInputVoltage();
         inputs.statorCurrent = motor.getCurrentDraw();        
@@ -50,9 +48,7 @@ public class FlywheelIOSim implements FlyWheelIO {
     }
 
     @Override
-    public void setRPM(double rotationsPerMinute) {
-    
-        targetRPM = rotationsPerMinute;
+    public void setRPM(double rotationsPerMinute) {    
         closedLoopControl = true;
         targetVoltage = 0;
 

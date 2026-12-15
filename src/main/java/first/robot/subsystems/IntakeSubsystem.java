@@ -1,7 +1,9 @@
 package first.robot.subsystems;
 
+import org.littletonrobotics.junction.Logger;
 import org.wpilib.command2.Command;
 import org.wpilib.command2.SubsystemBase;
+import org.wpilib.math.system.DCMotor;
 
 import first.robot.subsystems.io.FlyWheel.FlyWheelIO;
 import first.robot.subsystems.io.FlyWheel.FlyWheelIOInputsAutoLogged;
@@ -9,7 +11,7 @@ import first.robot.subsystems.io.FlyWheel.FlyWheelIOInputsAutoLogged;
 public class IntakeSubsystem extends SubsystemBase {
 
     // Voltage is set to 6 
-    private static final double kRollerIntakeVolts = 6.0;
+    private static final double kRollerIntakeVelocity = 5000;
 
     private final FlyWheelIO rollerMotor;
     private final FlyWheelIOInputsAutoLogged inputs = new FlyWheelIOInputsAutoLogged();
@@ -17,14 +19,17 @@ public class IntakeSubsystem extends SubsystemBase {
 
     public IntakeSubsystem(FlyWheelIO motor) {
         rollerMotor = motor;
-        // IntakeSubsystem intake = new IntakeSubsystem(new FlywheelIOSim);
     }
 
-
+    @Override
+    public void periodic() {
+        rollerMotor.updateInputs(inputs);
+        Logger.processInputs("Inputs/rollerMotorInputs", inputs);
+    }
 
     public Command startIntake() {
         return runOnce(() -> {
-            rollerMotor.setVoltage(kRollerIntakeVolts);
+            rollerMotor.setRPM(kRollerIntakeVelocity);
         });
     }
 

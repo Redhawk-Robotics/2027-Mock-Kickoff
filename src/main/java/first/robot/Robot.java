@@ -8,6 +8,7 @@ package first.robot;
 import org.littletonrobotics.junction.LoggedRobot;
 import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.NT4Publisher;
+import org.littletonrobotics.junction.wpilog.WPILOGWriter;
 import org.wpilib.command2.Command;
 import org.wpilib.command2.CommandScheduler;
 
@@ -28,8 +29,9 @@ public class Robot extends LoggedRobot {
   public Robot() {
     // Instantiate our RobotContainer.  This will perform all our button bindings, and put our
     // autonomous chooser on the dashboard.
-    Logger.recordMetadata("2027-Mock-Kickoff", "MyProject"); // Set a metadata value
+    Logger.recordMetadata("Project Name", "2027-Mock-Kickoff"); // Set a metadata value
     Logger.addDataReceiver(new NT4Publisher());
+    Logger.addDataReceiver(new WPILOGWriter());
     Logger.start();
     
     robotContainer = new RobotContainer();
