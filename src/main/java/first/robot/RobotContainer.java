@@ -10,7 +10,6 @@ import org.wpilib.command2.button.Trigger;
 
 import first.robot.Constants.OperatorConstants;
 import first.robot.subsystems.IntakeSubsystem;
-import first.robot.subsystems.io.FlyWheel.FlyWheelIO;
 import first.robot.subsystems.io.FlyWheel.FlywheelIOSim;
 
 /**

@@ -4,9 +4,6 @@
 
 package first.robot.commands;
 
-import org.wpilib.command2.Command;
-import org.wpilib.command2.Commands;
-
 public final class Autos {
   /** Example static factory for an autonomous command. */
   // public static Command exampleAuto(ExampleSubsystem subsystem) {
