@@ -22,7 +22,7 @@ public class IntakeSubsystem extends SubsystemBase {
     @Override
     public void periodic() {
         rollerMotor.updateInputs(inputs);
-        Logger.processInputs("Inputs/rollerMotorInputs", inputs);
+        Logger.processInputs("Intake/rollerMotorInputs", inputs);
     }
 
     public Command startIntake() {
